@@ -1,0 +1,12 @@
+# Local configuration and secrets
+go2rtc.yaml
+config/go2rtc.yaml
+secrets.yaml
+.env
+.env.*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
