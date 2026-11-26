@@ -4,7 +4,7 @@ A practical guide to viewing Xiaomi cameras in Home Assistant through **go2rtc**
 
 I set this up with three cameras: one **Xiaomi Smart Camera CW400** and two **Xiaomi Outdoor Camera AW200** units. All three streams are working in go2rtc and are displayed on a Home Assistant dashboard using the WebRTC Camera card.
 
-The useful detail in this setup was `subtype=3`. It made the streams work for all three cameras in this particular installation.
+The useful detail in this setup was `subtype=3`. It made the streams work for all three cameras in this particular installation. After applying the configuration below, all three cameras worked as expected; I did not encounter any further stream or dashboard issues.
 
 ## Tested setup
 
@@ -65,7 +65,7 @@ You can choose different stream names. Just remember them, because Home Assistan
 
 A matching placeholder configuration is also available in [`examples/go2rtc.example.yaml`](examples/go2rtc.example.yaml).
 
-## 3. Keep `subtype=3` on these tested streams
+## 3. Use `subtype=3` for the tested cameras
 
 The important detail in this setup was adding:
 
@@ -77,7 +77,7 @@ to the end of each camera source URL.
 
 With that parameter, the CW400 and both AW200 cameras streamed successfully in this installation. All three streams are working with the configuration shown above.
 
-This value should not be copied blindly to every Xiaomi model. go2rtc documents `subtype` as a stream-quality setting, with values from `auto` / `0` to `5`. The default is normally `2`, while some newer cameras use `3` for HD. Other models may need a different value.
+This is not a universal setting for every Xiaomi camera. go2rtc documents `subtype` as a stream-quality selector, with numeric values from `0` to `5` and aliases such as `auto`, `sd` and `hd`. The appropriate value can vary by camera model. If you have a different model, start with its default and try another value only if needed.
 
 ## 4. Add the cameras to the Home Assistant dashboard
 
@@ -121,7 +121,7 @@ That is simply what I observed with these cameras and this configuration. It doe
 ## Notes about the connection
 
 - The camera connection used by go2rtc is local to the network.
-- Internet access is still needed when establishing a camera connection so go2rtc can obtain the required Xiaomi encryption keys.
+- Internet access is still needed each time a connection to the camera is established so go2rtc can obtain the required Xiaomi encryption keys.
 - Keep the go2rtc Web UI and camera streams restricted to trusted devices on your network. Do not expose the go2rtc Web UI directly to the public Internet.
 
 ## References
